@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kalkulator Deret Geometri</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+
+<style>
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: 'Poppins', sans-serif;
+  background: #87CEEB;
+  overflow-x: hidden;
+}
+
+/* BACKGROUND */
+.bg-top, .bg-bottom, .wave {
+  position: fixed;
+  width: 100%;
+  z-index: 0;
+}
+
+.bg-top {
+  top: 0;
+  height: 50%;
+  background: #87CEEB;
+}
+
+.bg-bottom {
+  bottom: 0;
+  height: 50%;
+  background: #ffffff;
+}
+
+.wave {
+  top: 45%;
+  height: 120px;
+  background: #ffffff;
+  border-radius: 50% 50% 0 0;
+}
+
+/* JUDUL */
+.title {
+  text-align: center;
+  margin-top: 40px;
+  font-size: 22px;
+  font-weight: 600;
+  color: white;
+  position: relative;
+  z-index: 2;
+}
+
+/* MENU */
+.menu {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-top: 60px;
+  gap: 15px;
+  position: relative;
+  z-index: 2;
+}
+
+.menu button {
+  width: 70%;
+  max-width: 250px;
+  padding: 14px;
+  border-radius: 15px;
+  border: none;
+  background: linear-gradient(135deg, #ffffff, #e0f7ff);
+  color: #333;
+  font-weight: bold;
+  box-shadow: 0 6px 12px rgba(0,0,0,0.15);
+  transition: 0.2s;
+}
+
+.menu button:hover {
+  transform: translateY(-3px);
+}
+
+.menu button:active {
+  transform: scale(0.95);
+}
+
+/* BOX */
+.box {
+  display: none;
+  margin: 60px auto;
+  width: 90%;
+  max-width: 360px;
+  padding: 20px;
+  border-radius: 15px;
+  text-align: center;
+
+  background: linear-gradient(135deg, #ffffff 70%, #dff6ff 100%);
+  box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+
+  position: relative;
+  z-index: 2;
+}
+
+/* INPUT */
+input, .btn {
+  width: 100%;
+  padding: 10px;
+  margin: 6px 0;
+  border-radius: 10px;
+  border: 1px solid #ccc;
+}
+
+/* BUTTON */
+.btn {
+  background: #87CEEB;
+  color: white;
+  border: none;
+  font-weight: bold;
+  transition: 0.2s;
+}
+
+.btn:hover {
+  background: #5bbbe0;
+}
+
+.btn:active {
+  transform: scale(0.95);
+}
+
+/* BACK */
+.back {
+  margin-top: 10px;
+  background: #ddd;
+  color: black;
+}
+
+/* HASIL */
+.hasil {
+  margin-top: 10px;
+  text-align: left;
+  font-weight: bold;
+}
+
+/* SHOW */
+.active {
+  display: block;
+}
+
+/* EMOJI */
+.icon {
+  position: absolute;
+  font-size: 22px;
+  opacity: 0.9;
+  animation: float 4s ease-in-out infinite;
+}
+
+/* posisi */
+.i1 { top: 5%; left: 8%; }
+.i2 { top: 10%; right: 8%; }
+.i3 { top: 25%; left: 5%; }
+.i4 { top: 30%; right: 10%; }
+.i5 { top: 55%; left: 8%; }
+.i6 { top: 60%; right: 6%; }
+.i7 { top: 75%; left: 15%; }
+.i8 { top: 70%; right: 15%; }
+.i9 { top: 50%; left: 45%; }
+.i10 { top: 20%; left: 45%; }
+.i11 { top: 85%; right: 40%; }
+.i12 { top: 8%; left: 60%; }
+.i13 { top: 40%; left: 20%; }
+.i14 { top: 65%; left: 50%; }
+.i15 { top: 80%; right: 25%; }
+.i16 { top: 35%; left: 70%; }
+
+/* animasi halus */
+@keyframes float {
+  0% { transform: translateY(0px); }
+  50% { transform: translateY(-6px); }
+  100% { transform: translateY(0px); }
+}
+
+/* FOOTER */
+.footer {
+  position: fixed;
+  bottom: 5px;
+  width: 100%;
+  text-align: center;
+  font-size: 12px;
+  color: gray;
+  z-index: 2;
+}
+</style>
+</head>
+
+<body>
+
+<div class="bg-top"></div>
+<div class="bg-bottom"></div>
+<div class="wave"></div>
+
+<!-- EMOJI -->
+<div class="icon i1">📚</div>
+<div class="icon i2">📏</div>
+<div class="icon i3">🧮</div>
+<div class="icon i4">🍎</div>
+<div class="icon i5">✏️</div>
+<div class="icon i6">📘</div>
+<div class="icon i7">➕</div>
+<div class="icon i8">➖</div>
+<div class="icon i9">✖️</div>
+<div class="icon i10">➗</div>
+<div class="icon i11">📐</div>
+<div class="icon i12">📖</div>
+<div class="icon i13">📝</div>
+<div class="icon i14">📊</div>
+<div class="icon i15">📎</div>
+<div class="icon i16">📌</div>
+
+<!-- JUDUL -->
+<div class="title">KALKULATOR DERET GEOMETRI</div>
+
+<!-- MENU -->
+<div id="menuUtama" class="menu">
+  <button onclick="buka('snPage')">📊 Hitung Sn</button>
+  <button onclick="buka('infPage')">📈 Hitung S∞</button>
+</div>
+
+<!-- SN -->
+<div id="snPage" class="box">
+  <h2>Hitung Sn</h2>
+
+  <input id="a_sn" placeholder="Nilai a">
+  <input id="r_sn" placeholder="Rasio (contoh 2 / 1/2)">
+  <input id="n_sn" placeholder="Jumlah suku">
+
+  <button class="btn" onclick="hitungSn()">Hitung</button>
+
+  <div id="hasilSn" class="hasil"></div>
+
+  <button class="btn back" onclick="kembali()">← Kembali</button>
+</div>
+
+<!-- INFINITY -->
+<div id="infPage" class="box">
+  <h2>Hitung S∞</h2>
+
+  <input id="a_inf" placeholder="Nilai a">
+  <input id="r_inf" placeholder="Rasio">
+
+  <button class="btn" onclick="hitungInf()">Hitung</button>
+
+  <div id="hasilInf" class="hasil"></div>
+
+  <button class="btn back" onclick="kembali()">← Kembali</button>
+</div>
+
+<div class="footer">by Danial X-B</div>
+
+<script>
+function buka(id) {
+  document.getElementById("menuUtama").style.display = "none";
+  document.getElementById(id).classList.add("active");
+}
+
+function kembali() {
+  document.querySelectorAll(".box").forEach(b => b.classList.remove("active"));
+  document.getElementById("menuUtama").style.display = "flex";
+}
+
+function parseRasio(input) {
+  if (input.includes("/")) {
+    let b = input.split("/");
+    return parseFloat(b[0]) / parseFloat(b[1]);
+  }
+  return parseFloat(input);
+}
+
+function hitungSn() {
+  let a = parseFloat(document.getElementById("a_sn").value);
+  let r = parseRasio(document.getElementById("r_sn").value);
+  let n = parseInt(document.getElementById("n_sn").value);
+
+  if (isNaN(a) || isNaN(r) || isNaN(n)) {
+    document.getElementById("hasilSn").innerHTML = "Input tidak valid!";
+    return;
+  }
+
+  let hasil = (r == 1) ? a * n : a * (1 - Math.pow(r,n)) / (1 - r);
+  document.getElementById("hasilSn").innerHTML = "Hasil Sn = " + hasil;
+}
+
+function hitungInf() {
+  let a = parseFloat(document.getElementById("a_inf").value);
+  let r = parseRasio(document.getElementById("r_inf").value);
+
+  if (isNaN(a) || isNaN(r)) {
+    document.getElementById("hasilInf").innerHTML = "Input tidak valid!";
+    return;
+  }
+
+  if (r <= -1 || r >= 1) {
+    document.getElementById("hasilInf").innerHTML = "Syarat: -1 < r < 1";
+    return;
+  }
+
+  let hasil = a / (1 - r);
+  document.getElementById("hasilInf").innerHTML = "Hasil S∞ = " + hasil;
+}
+</script>
+
+</body>
+</html>
